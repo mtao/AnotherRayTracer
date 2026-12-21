@@ -1,6 +1,6 @@
 project('AnotherRayTracer', 'cpp',
   version : '0.1',
-  default_options : ['warning_level=3', 'cpp_std=c++26'])
+  default_options : ['warning_level=3', 'cpp_std=c++26,vc++latest'])
 
 
 
@@ -9,9 +9,14 @@ spdlog_version = '>=1.9.2'
 
 
 
+
+cc = meson.get_compiler('cpp')
+
 spdlog_dep = dependency('spdlog', version: spdlog_version, default_options: ['tests=disabled'])
 
+
 zipper_dep = dependency('zipper', default_options: ['testing=false', 'examples=false'])
+
 
 required_deps = [zipper_dep]
 internal_deps = [spdlog_dep] + required_deps
@@ -55,7 +60,7 @@ meson.override_dependency('art', art_dep)
 meson.override_dependency('art-headers', art_headers_dep)
 
 
-art_exec = executable('art', 'src/main.cpp', dependencies: [art_dep] + internal_deps)
+art_exec = executable('art-cli', 'src/main.cpp', dependencies: [art_dep] + internal_deps)
 
 
 if get_option('testing')
